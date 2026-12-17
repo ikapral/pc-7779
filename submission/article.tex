@@ -1,0 +1,275 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{02665F}
+\definecolor{ink}{HTML}{162E39}
+\definecolor{muted}{HTML}{49606D}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Oleg Beletsan},pdftitle={A positive cavity Hartree error per molecule in a planar multimode resonator}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Molecular quantum mechanics}
+\fancyhead[R]{\small\sffamily\color{muted}Cavity Hartree theory}
+\fancyfoot[L]{\small\sffamily\color{muted}PC-7779 \quad Research manuscript \quad 18 December 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\color{ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.08}\raggedbottom
+\newcommand{\head}[1]{\par{\sffamily\Large\bfseries\color{sea}#1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\small\color{sea}PHYSICS COMMONS \quad / \quad PC-7779 \quad / \quad THEORY}\par
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont A positive cavity Hartree error per molecule in a planar multimode resonator\par}
+\vspace{8pt}
+{\large\bfseries Oleg Beletsan}\quad\href{https://orcid.org/0009-0001-2236-5778}{ORCID 0009-0001-2236-5778}\par
+Lomonosov Moscow State University (MSU)\par
+\subh{Abstract}
+Does factorization over molecules become exact in energy per molecule when every individual mode couples weakly to each molecule? We give a counterexample for the clamped electronic cavity Born--Oppenheimer Hamiltonian without direct intermolecular Coulomb forces. At fixed plate separation and fixed frequency cutoff, the sum over transverse modes retains a nonzero nearest-neighbour dipole block. A bounded correlation factor on disjoint pairs lowers the energy of an arbitrary near-optimal product by at least a constant times the number of molecules. The proof uses a kinetic bound to control dipole fluctuations and allows the full Coulomb Hamiltonian within each molecule. For a layer of hydrogen molecules in a planar mode continuum, the exact and product energies per molecule both converge and their limits differ strictly. A positive lower bound also holds in finite periodic mode boxes. We give an extension to frozen binary orientations and delimit the result with respect to the electromagnetic model.
+
+\head{1\quad The question}
+At fixed density a normalized extended mode has amplitude of order $N^{-1/2}$ at a molecular site. A term from that mode in the dipole self-energy between two sites is of order $N^{-1}$. In a planar cavity the number of modes below a fixed cutoff grows with the area. What matters for a particular pair is whether their spatial phases cancel in the sum.
+
+Finite-mode thermodynamic results for multilevel matter~\cite{hl} motivate a comparison with cavity Hartree calculations~\cite{sid,rev}. Correlated finite-ensemble computations also make it possible to test product approximations~\cite{kru}. We address the fixed-density question posed in \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-7779}{Physics Commons PC-7779}. Our comparison allows arbitrary correlation inside every molecule. The number of electronic orbitals is unrestricted.
+
+The proof has two steps. A uniform pair estimate turns a property of the mode kernel into an extensive energy saving. A transverse-mode calculation verifies that property for a planar resonator. A separate symmetry argument proves existence of the two limits for an open molecular layer.
+
+\newpage
+\head{2\quad Model and result}
+Use atomic units. Molecular centres occupy a square grid of spacing $a$ halfway between conducting planes at $z=0,H$. A rectangle $A$ of $m\times n_s$ sites contains $N=mn_s$ molecules. The thickness $H$ and density $1/(Ha^2)$ are fixed. The plate area is laterally infinite in the continuum construction. Section 5 also treats a sequence of finite mode boxes.
+
+A site has $n$ electrons with spin and fixed nuclei of charges $Z_\nu$ at local coordinates $R_\nu$, with $\sum_\nu Z_\nu=n$. Let
+\begin{align}
+ h&=T-\sum_{b,\nu}\frac{Z_\nu}{|r_b-R_\nu|}
+       +\sum_{b<c}\frac{1}{|r_b-r_c|}+V_{\rm nn},
+ \qquad T=-\tfrac12\sum_b\Delta_b,\\
+ D&=\sum_\nu Z_\nu R_\nu-\sum_b r_b .
+\end{align}
+Here $V_{\rm nn}$ is the fixed intramolecular nuclear repulsion. The Hilbert space is a tensor product of antisymmetric molecular spaces. Neglect of overlap means that exchange between sites is excluded by construction. The electronic variables within each site range over all space.
+
+At zero clamped mode displacements the Hamiltonian is
+\begin{equation}
+ {\cal H}_A=\sum_{i\in A}h_i+
+       \frac12\sum_{i,j\in A}D_i^T K_{ij}D_j,\qquad
+ K_{ij}=\sum_\alpha\lambda_{\alpha i}\lambda_{\alpha j}^{T}.
+ \label{eq:H}
+\end{equation}
+The real profiles include their coupling constant. The sum can be a mode integral. The dipole approximation is local to each molecule, with the mode sampled at its centre. We keep the entire positive square, including its diagonal blocks. Direct intersite electrostatics is absent as stipulated in PC-7779.
+
+Let $E_0(A)$ be the quadratic-form infimum over normalized states and $E_{\HH}(A)$ the infimum over products $\bigotimes_i\psi_i$. The form domain requires finite kinetic and total square energies. The Coulomb terms are form bounded as used below. Smooth cutoffs symmetric within each site approximate both infima by states with finite dipole moments. Indeed, cutoff gradients vanish in the kinetic norm, the positive square converges by domination and the Coulomb forms are continuous in $H^1$. Products stay products under sitewise cutoffs.
+
+\subh{Theorem 1}
+Take identical fixed-bond H$_2$ molecules with the same orientation, $a=H/5$, and every positive-frequency transverse mode with wave number below $\Lambda=3\pi/(2H)$. For any fixed nonzero mode strength $g$ in Section 5, in the planar continuum
+\begin{equation}
+ \lim_{\min(m,n_s)\to\infty}
+ \frac{E_{\HH}(A)-E_0(A)}{|A|}\ \ge\ c_*>0.
+ \label{eq:claim}
+\end{equation}
+Both energy densities exist. For periodic lateral mode boxes of increasing square area the same conclusion with a liminf holds, possibly with a smaller constant. The construction permits $H$ much larger than the fixed bond length.
+
+\newpage
+\head{3\quad A uniform source of dipole fluctuations}
+\subh{Pair lemma}
+Let $K$ be positive semidefinite with $\norm{K_{ii}}_{\rm op}\le C$ uniformly. Suppose at least $\eta N$ disjoint pairs have $\norm{K_{ij}}_{\rm op}\ge k>0$ with $\eta,k$ independent of $N$. Then the error per molecule is bounded below by the constant in Eq.~\eqref{eq:bound}. No sign restriction on the other blocks is needed.
+
+\subh{Control of nearly minimizing products}
+The three-dimensional Hardy inequality in each electron coordinate gives, for a normalized state, the bound $2Z\sqrt{2n\av T}$ on the magnitude of the electron--nucleus attraction, where $Z=\sum_\nu Z_\nu$. For completeness, applying integration by parts to $\nabla\cdot(r/|r|^2)=1/|r|^2$ and using Cauchy--Schwarz gives $\norm{\psi/|r|}_2\le2\norm{\nabla\psi}_2$. Translation and summation give the stated estimate. Thus
+\[
+ h\ge T/2-C_0,\qquad C_0=4nZ^2 .
+\]
+Choose a compactly supported determinant with zero mean dipole, obtained by translating the electronic cloud. Its product gives $E_{\HH}\le NU$ with $U=\av h+C\av{|D|^2}/2$ evaluated in that determinant. Use uniform constants for a finite set of orientations.
+
+Take any product within one hartree of $E_{\HH}$. Positivity of the total square gives
+\begin{equation}
+ \sum_i\av{T_i}\le AN,\quad A=2(U+C_0+1),\qquad T_* = 2A/\eta .
+\end{equation}
+Discard pairs containing any site with $\av{T_i}>T_*$. At least $\eta N/2$ pairs remain, since the original pairs were disjoint. This step avoids any assumption of uniform control at every site.
+
+\subh{A bounded test on each retained site}
+Fix a real unit vector $u$, and let $X=u\cdot(D-\av D)$, $s=\tanh X$, $f=s-\av s$, $c=\av{Df}$. The dipole in the argument of $\tanh$ is in atomic units. We have $|f|\le2$ and $|\nabla f|^2\le n$, summing over all electron coordinates. Furthermore,
+\begin{equation}
+ u\cdot c=\av{X\tanh X}\ge\av{s^2}\ge b,\qquad
+ b=\min\{1/2,n/(32T_*)\}.
+ \label{eq:b}
+\end{equation}
+Indeed, for $L=\sum_a u\cdot\nabla_a$, $Ls=-n(1-s^2)$. Integration by parts in the site probability gives
+\[
+ n(1-\av{s^2})=2\operatorname{Re}\av{s\psi,L\psi}
+ \le 2\sqrt{2nT_*\av{s^2}} .
+\]
+Here the inner product includes the spin sum. If $\av{s^2}<1/2$, squaring proves the second bound in Eq.~\eqref{eq:b}. The first follows from $|\tanh X|\le|X|$. All constants are independent of the site's mean dipole.
+
+\newpage
+\head{4\quad A pair improvement that survives optimization}
+For a retained pair $i,j$ choose $u_i$ to be a top left singular vector of $K_{ij}$. By Eq.~\eqref{eq:b}, $\norm{K_{ij}^T c_i}\ge kb$. Choose $u_j$ parallel to $K_{ij}^Tc_i$ with the same sign. The result is
+\begin{equation}
+ c_i^TK_{ij}c_j\ge kb^2 .
+\end{equation}
+The freedom to choose a different direction on each site is important for anisotropic molecules.
+
+Multiply the product by one real factor per retained pair,
+\begin{equation}
+ F_{ij}=(1-t f_i f_j)^{1/2},\qquad 0<t\le1/8.
+\end{equation}
+This fixed-diagonal construction follows the variational idea of Kooi and Gori-Giorgi~\cite{kooi,kooi2}. Our use requires bounds independent of the particular product near the Hartree infimum. The factors respect all within-site permutations. Their squares are at least $1/2$.
+
+\subh{Interaction energy}
+Integrating $F_{ij}^2$ over site $j$ gives one at every configuration of $i$, and conversely. This proves normalization and preserves the full coordinate marginal at each site. Thus all local multiplication operators, including $D_i^T K_{ii} D_i$, have unchanged expectations. Two distinct pairs are still independent. Every interaction except the one inside each retained pair has unchanged expectation. Both ordered terms of Eq.~\eqref{eq:H} together give the change
+\[
+ \delta V_{ij}=-t c_i^TK_{ij}c_j .
+\]
+No factor of two is left. This argument preserves diagonal probability densities only.
+
+\subh{Kinetic energy}
+In the squared gradient the term weighted by $F^2$ integrates to its original value. The cross term vanishes since the conditional mean of $F\nabla_i F=\nabla_i(F^2)/2$ is zero. This also applies to complex site states. The remaining term in the original product measure is
+\begin{equation}
+ \delta T_{ij}=\frac{t^2}{8}\left\langle
+ \frac{f_j^2|\nabla_i f_i|^2+f_i^2|\nabla_j f_j|^2}{1-t f_i f_j}
+ \right\rangle \le 2nt^2 .
+\end{equation}
+Set $t=\min\{1/8,kb^2/(4n)\}$. The saving on each pair is at least $tkb^2/2$. Taking a sequence of products approaching $E_{\HH}$ at each fixed $N$ proves
+\begin{equation}
+ \boxed{\quad (E_{\HH}-E_0)/N\ge c_*=\eta tkb^2/4>0.\quad}
+ \label{eq:bound}
+\end{equation}
+The estimate does not require the existence of a product minimizer. No expansion in coupling strength or in the number of sites was taken.\qed
+
+\newpage
+\head{5\quad The transverse kernel of a planar cavity}
+Place ideal conducting mirrors at $z=0,H$. Start with lateral periodic area $S=(La)^2$, $L$ an integer, and $N=L^2$. Write
+\[
+ q\in(2\pi/(La))\mathbb Z^2,\qquad
+ p=\pi/H,\qquad Q=\sqrt{\Lambda^2-p^2}.
+\]
+The cutoff applies to total wave number. At $\Lambda=3p/2$ only axial indices 0 and 1 occur. A real sine and cosine pair of lateral modes can equivalently be summed as two opposite travelling waves, with the complex conjugate in the outer product.
+
+For index 1, the tangential electric fields vanish at the plates and have axial dependence $\sin(pz)$. The transverse electric (TE) unit polarization is in the plane perpendicular to $q$. For the transverse magnetic (TM) mode, transversality fixes the ratio of normal to tangential amplitudes to $|q|/p$ with a relative phase. The normal component varies as $\cos(pz)$ and vanishes at the midplane. Unit volume normalization therefore gives there the two in-plane vectors
+\[
+ \sqrt{2/(SH)}\,\hat q_\perp,\qquad
+ \sqrt{2/(SH)}\,\frac{p}{\sqrt{p^2+|q|^2}}\,\hat q .
+\]
+At $q=0$ take any orthonormal pair in the plane. Multiplication by $g$ defines the coupling profiles. The zero-index normal branch is uniform across the thickness with normalization $1/\sqrt{SH}$. Its static zero mode is omitted. For a lateral separation $R$ this gives
+\begin{align}
+ K_{\parallel}(R)&=\frac{2g^2}{SH}
+ \sum_{|q|<Q}\cos(q\cdot R)
+ \left(I_2-\frac{qq^T}{p^2+|q|^2}\right),\\
+ K_{zz}(R)&=\frac{g^2}{SH}\sum_{0<|q|<\Lambda}\cos(q\cdot R),
+ \qquad K_{xz}=K_{yz}=0 .
+\end{align}
+Thus the individual coupling scales as $N^{-1/2}$ and the number of real modes per site tends to $a^2(2Q^2+\Lambda^2)/(4\pi)$. Each diagonal block stays bounded. These checks use both polarizations and count the normal branch separately.
+
+For the continuum replace $S^{-1}\sum_q$ by $\int\dd^2q/(2\pi)^2$. At horizontal neighbours $R=(a,0)$ the phase obeys $|q_x a|\le Qa<\pi/2$. Consequently
+\begin{equation}
+ K_{xx}(a,0)\ge k_\infty=
+ \frac{2g^2}{H}\cos(Qa)\frac{p^2}{\Lambda^2}\frac{Q^2}{4\pi}>0 .
+ \label{eq:k}
+\end{equation}
+The same bound with $k_\infty/2$ holds in every sufficiently large periodic box by convergence of the disk Riemann sums. A disk boundary has measure zero. Pair consecutive sites in each row. There are at least $N/3$ pairs for row length at least two. This proves the claimed liminf in both geometries, including for polar molecules. In a periodic box the continuum diagonal bound can be enlarged by a fixed factor for all sufficiently large L.
+
+\newpage
+\head{6\quad Existence of the two energy densities}
+\subh{Inversion-symmetric molecules}
+In the continuum the site kernel for any finite rectangle is a restriction of the same translation-invariant kernel. This is the reason to use an open molecular sample here. It avoids substituting a new set of modes at every step of a partition.
+
+Let $F$ denote either energy and partition the rectangle into smaller rectangles $A_j$. In each choose a state arbitrarily close to its infimum, retaining the product constraint when appropriate. For H$_2$, invert the electronic coordinates about each bond midpoint throughout one block. The two identical nuclei are interchanged, so $h$ stays unchanged and $D$ reverses sign. Every term internal to that block is unchanged.
+
+Apply such an inversion independently with probability $1/2$ to each block in a trial product of blocks. Every interaction joining different blocks acquires a sign with zero average. Hence one \emph{deterministic} sign assignment has nonpositive total interblock expectation. Taking the trial errors to zero gives
+\[
+ F(A)\le\sum_j F(A_j).
+\]
+This uses neither mixed Hartree states nor absolute summability of the kernel.
+
+The lower bound $F(A)\ge-C_0|A|$ and the single-site upper bound are uniform. Tile a large rectangle by fixed $u\times v$ rectangles and fill its boundary strips with single sites. The fraction in these strips tends to zero as both sides grow. Taking the upper limit and then the infimum over $u,v$ gives
+\begin{equation}
+ \lim_{\min(m,n_s)\to\infty}\frac{F(m,n_s)}{mn_s}
+ =\inf_{u,v\ge1}\frac{F(u,v)}{uv}.
+\end{equation}
+Applying this separately to both energies and then using Eq.~\eqref{eq:bound} proves Theorem 1.\qed
+
+\begingroup\small
+\subh{An explicit lower bound}
+In the continuum take $H=10^4$ bohr, $g^2=4\pi$, and the H$_2$ bond length $7/5$ bohr. Then $C=100/H^3$ suffices by disk areas and $k_\infty=(10/9)\pi^2\cos(Qa)/H^3>7\cdot10^{-12}$ by $\cos x\ge1-x^2/2$. Doubly occupy the lowest Dirichlet orbital of the cube $[-1,1]^3$ centred at the midpoint. Its total kinetic energy is $3\pi^2/4<8$. Hardy's bound gives electron repulsion below $6$, and $|D|^2\le12$ on the support. Dropping nuclear attraction gives $U=15$ as an upper estimate. With $\eta=1/3$, one can use $A=96$, $T_*=576$, $b>10^{-4}$ and $t>8\cdot10^{-21}$. Thus the saving exceeds $4\cdot10^{-41}$ hartree per molecule. This deliberately loose guarantee certifies only the sign.
+
+\subh{Why the mode count alone is insufficient}
+Consider unit harmonic oscillators with potential matrix $I+g^2P$, where $P$ is an orthogonal projector of rank $M$ with constant diagonal $f=M/N$. Normal modes and independent site oscillators with zero means give the difference per site
+\[
+ \frac12\left(\sqrt{1+fg^2}-(1-f)-f\sqrt{1+g^2}\right).
+\]
+It is positive at $0<f<1$ for $g\ne0$, but vanishes both when $M$ stays fixed as $N$ grows and when $M=N$. At full rank the kernel is local. Equation~\eqref{eq:k} excludes this cancellation in our cavity.
+
+\endgroup
+\newpage
+\head{7\quad Frozen polar molecules}
+The pair bound does not require inversion symmetry. Existence of the limit for oriented matter is a different question. Here is one extension that allows permanent dipoles without averaging the Hamiltonian before minimization.
+
+Place a linear molecule such as HF or LiH at each site of the continuum construction. Fix its centre of nuclear charge and choose one of two opposite orientations independently with equal probability. Freeze the choices. Take square samples of side $L$ from one infinite realization. Then almost surely each energy per site converges to a deterministic limit, and the difference is positive. This holds simultaneously for $\Lambda H/\pi\in[1.50,1.51]$ at $a=H/5$.
+
+\subh{Proof}
+Write $\sigma_i=\pm1$ for the orientation. With this choice of origin $D_i=-\sum_b r_{ib}$ in both cases. Inverting the electrons interchanges $h_+$ and $h_-$ and reverses the dipole. In each finite block choose approximate minimizers in opposite sign configurations as inversions of one another. Each site's mean dipole then averages to zero over the block signs. The product of block trials has zero expected interblock energy by independence. Thus $\E F$ is subadditive under rectangular partition and its density converges by Section 6.
+
+For a normalized state, changing only sign $i$ alters only the local attraction. The bound of Section 3 applied twice gives
+\[
+ |\av{h_i^+-h_i^-}|\le4Z\sqrt{2n\av{T_i}} .
+\]
+Use one approximate minimizer at $\sigma$ as a trial for every single flip $\sigma^{(i)}$. By the kinetic bound, after sending its variational error to zero at fixed size,
+\[
+ \sum_i [F(\sigma^{(i)})-F(\sigma)]_+^2\le32Z^2 n AN .
+\]
+Averaging doubles the right side for full squares by sign symmetry. The variance is at most one quarter of the sum of expected full squares. Indeed, expand $F$ in products of independent signs. Each nonconstant squared coefficient is counted once in the variance and once per sign in that product in the latter bound. Hence
+\[
+ \operatorname{Var}(F/N)\le16Z^2n A/L^2 .
+\]
+Chebyshev's inequality and the first Borel--Cantelli lemma give almost sure convergence along all integer L at any fixed cutoff.
+
+Both energies are separately nondecreasing in the cutoff because each added mode contributes a positive square. Intersect the probability-one events for a countable dense set, the endpoints and all discontinuities of both monotone limiting mean densities. At every remaining point monotone bracketing gives convergence. The neighbour bound remains positive using the smallest disk and the largest phase angle in the interval.\qed
+
+\newpage
+\head{8\quad Numerical checks and physical scope}
+Set $H=g=1$ for a dimensionless geometry test. The mode calculation in Section 5 was implemented twice. A polar-coordinate integral gives $K_{xx}(0)=1.618651$ and $K_{xx}(a,0)=1.538810$, with lower estimate $0.666054$. Independently, the finite-box sum builds TE and TM vectors before taking outer products. At $2048^2$ sites it gives $1.538240$ for the neighbour block.
+
+\begin{center}
+\includegraphics[width=\linewidth]{box.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Contribution to $K_{xx}(a,0)$ at fixed cutoff. A shows the $q=0$ tangential mode polarized along $x$, on a logarithmic vertical scale. B sums all modes on a linear scale. The horizontal line is the continuum value. The horizontal axes double the side length at each step. These are coupling blocks, not calculated Hartree errors.}
+
+\subh{A direct pair test}
+For a check unrelated to the mode quadrature, take normalized one-dimensional functions proportional to $(1+cx/s)\exp[-x^2/(2s^2)]$ with $(s,c)=(0.65,0.39)$ and $(1.43,-0.21)$. We integrated the squared gradients of the correlated product directly. For interaction $1.538810\,xy$ and $t=0.1$ the kinetic cost was $0.0004554$ and the interaction saving $0.0147097$. Reversing the sign and adapting the second test direction also lowers the energy. The marginal discrepancies were below $10^{-12}$. These finite tests illustrate identities proved above. They do not sample the Coulomb ground state.
+
+\subh{Physical interpretation}
+The counterexample concerns a clamped, spatially resolved, finite-cutoff dipole Hamiltonian. For fully dynamical photons, changing gauge also transforms field variables and the admissible trial class. Clamping bare canonical variables independently after changing gauge need not preserve the variational problem. In particular, adding longitudinal forces and restoring a complete transverse basis can cancel instantaneous intersite terms for disjoint polarization densities~\cite{vuk}. Work on equilibrium multimode reductions~\cite{wel} addresses additional approximations.
+
+The theorem makes no claim about a measured change in chemical energy, an ultraviolet limit, or the sign of a cavity shift relative to free space. It shows that the stated $N^{-1/2}$ normalization of each mode does not imply asymptotic exactness in the problem as posed.
+
+\newpage
+\head{9\quad Relation to prior work and reproducibility}
+Hepp and Lieb~\cite{hl} treat multilevel atoms coupled to radiation and distinguish finitely many modes from infinitely many. Their finite-mode thermodynamic calculation does not establish a product error bound for the present growing set of spatial profiles. The cavity Hartree approach and its physical motivation are discussed in Refs.~\cite{sid,rev}. A collective polarization pattern is a different quantity from the loss in optimized variational energy. Krupp and coauthors~\cite{kru} examine correlated molecular ensembles, including nuclear and photon motion. Our question isolates the electronic minimization at fixed displacements.
+
+The pair factor has a direct precedent in fixed-diagonal dispersion theory~\cite{kooi,kooi2}. The contribution proposed here is the uniform estimate along an arbitrary molecular product minimizing sequence, its simultaneous application on an extensive matching of sites, and the explicit all-polarization realization at fixed mode cutoff. Neither the fixed-diagonal ansatz nor the subadditivity and variance tools are claimed as new.
+
+\subh{Materials and disclosure}
+The included script \texttt{verify.py} generates Figure 1 and \texttt{box.csv} and checks the pair calculation. The mathematical result uses no numerical fit or electronic structure input. OpenAI Codex (GPT-6) assisted in developing the arguments, code, literature search and manuscript. This is a proposed answer for expert assessment. No independent external certification is claimed.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\sffamily\color{sea}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{hl} K. Hepp and E. H. Lieb, Equilibrium statistical mechanics of matter interacting with the quantized radiation field, \href{https://doi.org/10.1103/PhysRevA.8.2517}{Phys. Rev. A \textbf{8}, 2517 (1973)}.
+\bibitem{sid} D. Sidler et al., Unraveling a cavity induced molecular polarization mechanism from collective vibrational strong coupling, \href{https://arxiv.org/abs/2306.06004}{arXiv:2306.06004}.
+\bibitem{rev} D. Sidler, M. Ruggenthaler and A. Rubio, Collectively-modified intermolecular electron correlations: the connection of polaritonic chemistry and spin glass physics, \href{https://doi.org/10.1021/acs.chemrev.4c00711}{Chem. Rev. \textbf{126}, 4--27 (2026)}.
+\bibitem{kru} N. Krupp, M. Huber, C. Luo and O. Vendrell, First principles simulation of the collective rovibronic ground state in a cavity, \href{https://arxiv.org/abs/2509.17243}{arXiv:2509.17243}.
+\bibitem{kooi} D. P. Kooi and P. Gori-Giorgi, A variational approach to London dispersion interactions without density distortion, \href{https://doi.org/10.1021/acs.jpclett.9b00469}{J. Phys. Chem. Lett. \textbf{10}, 1537 (2019)}.
+\bibitem{kooi2} D. P. Kooi, T. Weckman and P. Gori-Giorgi, Dispersion without many-body density distortion: assessment on atoms and small molecules, \href{https://arxiv.org/abs/2002.08708}{arXiv:2002.08708}.
+\bibitem{vuk} A. Vukics, T. Grie{\ss}er and P. Domokos, Elimination of the A-square problem from cavity QED, \href{https://arxiv.org/abs/1310.0694}{arXiv:1310.0694}.
+\bibitem{wel} D. M. Welakuh et al., Multimode equilibrium approximations in light-matter systems from weak to strong coupling, \href{https://arxiv.org/abs/2512.05196}{arXiv:2512.05196}.
+\end{thebibliography}
+\endgroup
+\end{document}
